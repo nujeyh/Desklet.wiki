@@ -11,14 +11,14 @@
 
 |기능|Method|URL|request|response|담당자|
 |---|------|---|-------|--------|----|
-|로그인|`POST`|/user/auth|<pre>data: {<br>  userId: "iamuser@gmail.com",<br>  password: "123aas4_s-df"<br>}</pre>|<pre>요청 처리 완료 : success/status(200)<br>{<br>  result: success,<br>  token<br>}<br>요청 처리 실패 : fail/status(400)<br>{<br>  errorMessage: <br>  "아이디 또는 패스워드가 잘못됐습니다."<br>}</pre>|BE: 김형근<br>FE: 김채운|
-|회원가입|`POST`|/users/signup|<pre>data: {<br>  userId: "iamuser@gmail.com",<br>  password: "123aas4_s-df"<br>  nickName: "nick"<br>}</pre>|<pre>요청 처리 완료 : success/status(200)<br>{<br>  result: success<br>}<br>요청 처리 실패 : fail/status(400)<br>{<br>  result: fail<br>}</pre>|BE: 김형근<br>FE: 김채운|
+|로그인|`POST`|/user/auth|<pre>data: {<br>  userId: "iamuser@gmail.com",<br>  password: "123aas4_s-df"<br>}</pre>|<pre>요청처리완료 : success/status(200)<br>{<br>  result: success,<br>  token<br>}<br>요청처리실패 : fail/status(400)<br>{<br>  errorMessage: <br>  "아이디 또는 패스워드가 잘못됐습니다."<br>}</pre>|BE: 김형근<br>FE: 김채운|
+|회원가입|`POST`|/users/signup|<pre>data: {<br>  userId: "iamuser@gmail.com",<br>  password: "123aas4_s-df"<br>  nickName: "nick"<br>}</pre>|<pre>요청처리완료 : success/status(200)<br>{<br>  result: success<br>}<br>요청처리실패 : fail/status(400)<br>{<br>  result: fail<br>}</pre>|BE: 김형근<br>FE: 김채운|
 |게시글 조회|`GET`|/posts| |<pre>{<br>  title: “우리집 desk환경”,<br>  content:”너무 깨끗해요!”,<br>  nickName: ”nickname123”,<br>  createdAt:”2022-06-10”,<br>  postId:”123qa12s4123we”<br>}</pre>|BE: 김주혁<br>FE: 김채운|
-|게시글 작성|`POST`|/posts|||BE: 김주혁<br>FE: 김채운|
-|게시글 수정|`PUT`|/posts/:postId|||BE: 김주혁<br>FE: 김채운|
-|게시글 삭제|`DELETE`|/posts/:postId|||BE: 김주혁<br>FE: 김채운|
-|상세페이지|`GET`|/posts/:postId|||BE: 김주혁<br>FE: 차혜준|
-|댓글 조회|`GET`|/commentts|||BE: 유승재<br>FE: 차혜준|
-|댓글 작성|`POST`|/commentts|||BE: 유승재<br>FE: 차혜준|
-|댓글 수정|`PUT`|/commentts/:commentId|||BE: 유승재<br>FE: 차혜준|
-|댓글 삭제|`DELETE`|/commentts/:commentId|||BE: 유승재<br>FE: 차혜준|
+|게시글 작성|`POST`|/posts|<pre>headers: {<br>  authorization:<br>  Bearer ${localStorage.getItem("token")}<br>},<br>data: {<br>   postId: “1313iu123123”,<br>   title: “우리집 desk환경”,<br>   content: “너무 깨끗해요!”, <br>   postImage: image,<br>}</pre>||BE: 김주혁<br>FE: 김채운|
+|게시글 수정|`PUT`|/posts/:postId|<pre>headers: {<br>  authorization:<br>  Bearer ${localStorage.getItem("token")}<br>},<br>data: {<br>   postId: “1313iu123123”,<br>   title: “우리집 desk환경”,<br>   content: “너무 깨끗해요!”, <br>   postImage: image,<br>}</pre>|<pre>요청처리완료 : success/status(200)<br>{<br>  result: success<br>}<br>요청처리실패 : fail/status(400)<br>{<br>  result: fail<br>}</pre>|BE: 김주혁<br>FE: 김채운|
+|게시글 삭제|`DELETE`|/posts/:postId|<pre>headers: {<br>  authorization:<br>  Bearer ${localStorage.getItem("token")}<br>},<br>data: {<br>   postId: “1313iu123123”<br>}</pre>|<pre>요청처리완료 : success/status(200)<br>{<br>  result: success<br>}<br>요청처리실패 : fail/status(400)<br>{<br>  errorMessage:<br>  "잘못된 접근입니다."<br>}</pre>|BE: 김주혁<br>FE: 김채운|
+|상세페이지|`GET`|/posts/:postId||<pre>{<br>  postId: “1233ew1122”,<br>  title: “우리집 desk환경”,<br>  content: “너무 깨끗해요!”,<br>  nickName: “nickname123”,<br>  createdAt:”2022-06-10”,<br>  postImage: image<br>}</pre>|BE: 김주혁<br>FE: 차혜준|
+|댓글 조회|`GET`|/comments<br>/:postId||<pre>{<br>  content: “너무 깨끗해요!”,<br>  nickName: “nickname123”,<br>  createdAt:”2022-06-10”,<br>  commentId: "123"<br>}</pre>|BE: 유승재<br>FE: 차혜준|
+|댓글 작성|`POST`|/comments|||BE: 유승재<br>FE: 차혜준|
+|댓글 수정|`PUT`|/comments<br>/:commentId|||BE: 유승재<br>FE: 차혜준|
+|댓글 삭제|`DELETE`|/comments<br>/:commentId|||BE: 유승재<br>FE: 차혜준|
