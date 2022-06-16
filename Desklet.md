@@ -19,6 +19,6 @@
 |게시글 삭제|`DELETE`|/posts/:postId|<pre>headers: {<br>  authorization:<br>  Bearer ${localStorage.getItem("token")}<br>},<br>data: {<br>   postId: “1313iu123123”<br>}</pre>|<pre>요청처리완료 : success/status(200)<br>{<br>  result: success<br>}<br>요청처리실패 : fail/status(400)<br>{<br>  errorMessage:<br>  "잘못된 접근입니다."<br>}</pre>|BE: 김주혁<br>FE: 김채운|
 |상세페이지|`GET`|/posts/:postId||<pre>{<br>  postId: “1233ew1122”,<br>  title: “우리집 desk환경”,<br>  content: “너무 깨끗해요!”,<br>  nickName: “nickname123”,<br>  createdAt:”2022-06-10”,<br>  postImage: image<br>}</pre>|BE: 김주혁<br>FE: 차혜준|
 |댓글 조회|`GET`|/comments<br>/:postId||<pre>{<br>  content: “너무 깨끗해요!”,<br>  nickName: “nickname123”,<br>  createdAt:”2022-06-10”,<br>  commentId: "123"<br>}</pre>|BE: 유승재<br>FE: 차혜준|
-|댓글 작성|`POST`|/comments|||BE: 유승재<br>FE: 차혜준|
-|댓글 수정|`PUT`|/comments<br>/:commentId|||BE: 유승재<br>FE: 차혜준|
-|댓글 삭제|`DELETE`|/comments<br>/:commentId|||BE: 유승재<br>FE: 차혜준|
+|댓글 작성|`POST`|/comments|<pre>headers: {<br>  authorization:<br>  Bearer ${localStorage.getItem("token")}<br>},<br>data: {<br>   postId: “1313iu123123”<br>}</pre>|<pre>요청처리완료 : success/status(200)<br>{<br>  result: success<br>}<br>요청처리실패 : fail/status(400)<br>{<br>  errorMessage:<br>  "댓글 작성에 실패하였습니다."<br>}</pre>|BE: 유승재<br>FE: 차혜준|
+|댓글 수정|`PUT`|/comments<br>/:commentId|<pre>headers: {<br>  authorization:<br>  Bearer ${localStorage.getItem("token")}<br>},<br>data: {<br>   content: “test”<br>}</pre>|<pre>요청처리완료 : success/status(200)<br>{<br>  result: success<br>}<br>요청처리실패 : fail/status(400)<br>{<br>  errorMessage:<br>  "잘못된 접근입니다."<br>}</pre>|BE: 유승재<br>FE: 차혜준|
+|댓글 삭제|`DELETE`|/comments<br>/:commentId|<pre>headers: {<br>  authorization:<br>  Bearer ${localStorage.getItem("token")}<br>}<br></pre>|<pre>요청처리완료 : success/status(200)<br>{<br>  result: success<br>}<br>요청처리실패 : fail/status(400)<br>{<br>  errorMessage:<br>  "잘못된 접근입니다."<br>}</pre>|BE: 유승재<br>FE: 차혜준|
